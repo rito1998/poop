@@ -16,6 +16,9 @@ pub fn build(b: *std.Build) void {
 
     b.installArtifact(exe);
 
+    const exe_check = b.step("check", "check if compilation succeeds");
+    exe_check.dependOn(&exe.step);
+
     const release = b.step("release", "make an upstream binary release");
     const release_targets = [_]std.Target.Query{
         .{
